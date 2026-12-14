@@ -5,6 +5,8 @@ import NotFoundPage from "./pages/NotFoundPage";
 import LanguagePage from "./pages/LanguagePage";
 import CounterPage from "./pages/CounterPage";
 import PassengerPage from "./pages/PassengerPage";
+import CheckInAgentPage from "./pages/CheckInAgentPage";
+import CheckInAgentDetailPage from "./pages/CheckInAgentDetailPage";
 
 export default function App() {
   return (
@@ -14,6 +16,8 @@ export default function App() {
         <Route path="languages" element={<LanguagePage />} />
         <Route path="counters" element={<CounterPage />} />
         <Route path="passengers" element={<PassengerPage />} />
+        <Route path="check-in-agents" element={<CheckInAgentPage />} />
+        <Route path="check-in-agents/:id" element={<CheckInAgentDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
