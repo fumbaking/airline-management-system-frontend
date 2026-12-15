@@ -9,6 +9,7 @@ import CheckInAgentPage from "./pages/CheckInAgentPage";
 import CheckInAgentDetailPage from "./pages/CheckInAgentDetailPage";
 import FlightBookingPage from "./pages/FlightBookingPage";
 import FlightBookingFormPage from "./pages/FlightBookingFormPage";
+import FlightBookingDetailPage from "./pages/FlightBookingDetailPage";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="check-in-agents/:id" element={<CheckInAgentDetailPage />} />
         <Route path="flight-bookings" element={<FlightBookingPage />} />
         <Route path="flight-bookings/new" element={<FlightBookingFormPage />} />
+        <Route path="flight-bookings/:id" element={<FlightBookingDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
