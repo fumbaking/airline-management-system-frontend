@@ -10,6 +10,7 @@ import CheckInAgentDetailPage from "./pages/CheckInAgentDetailPage";
 import FlightBookingPage from "./pages/FlightBookingPage";
 import FlightBookingFormPage from "./pages/FlightBookingFormPage";
 import FlightBookingDetailPage from "./pages/FlightBookingDetailPage";
+import PassengerHistoryPage from "./pages/PassengerHistoryPage";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="languages" element={<LanguagePage />} />
         <Route path="counters" element={<CounterPage />} />
         <Route path="passengers" element={<PassengerPage />} />
+        <Route path="passengers/:passportNumber/baggage-items" element={<PassengerHistoryPage />} />
         <Route path="check-in-agents" element={<CheckInAgentPage />} />
         <Route path="check-in-agents/:id" element={<CheckInAgentDetailPage />} />
         <Route path="flight-bookings" element={<FlightBookingPage />} />
