@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { getAllPassengers } from "../services/passengerService";
 import { getAllAgents } from "../services/checkInAgentService";
+import { getFreeCounters } from "../services/counterService";
 import { readError } from "../api/api";
 
 export default function HomePage() {
   const [passengerCount, setPassengerCount] = useState(null);
   const [agentCount, setAgentCount] = useState(null);
+  const [freeCounterCount, setFreeCounterCount] = useState(null);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
@@ -14,6 +16,9 @@ export default function HomePage() {
       .catch((e) => setMsg(readError(e)));
     getAllAgents()
       .then((r) => setAgentCount(r.data.length))
+      .catch((e) => setMsg(readError(e)));
+    getFreeCounters()
+      .then((r) => setFreeCounterCount(r.data.length))
       .catch((e) => setMsg(readError(e)));
   }, []);
 
@@ -30,6 +35,10 @@ export default function HomePage() {
         <div className="stat-card">
           <span className="stat-number">{agentCount ?? "…"}</span>
           <span className="stat-label">Check-in agents</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-number">{freeCounterCount ?? "…"}</span>
+          <span className="stat-label">Free counters</span>
         </div>
       </div>
     </div>
