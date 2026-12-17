@@ -37,3 +37,10 @@ npm install
 npm run dev
 ```
 The frontend runs on **http://localhost:5173**
+
+## Tech Stack
+- React + Vite
+- React Router
+- Axios
+- Spring Boot
+- PostgreSQL
