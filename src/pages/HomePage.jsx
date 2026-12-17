@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import { getAllPassengers } from "../services/passengerService";
 import { getAllAgents } from "../services/checkInAgentService";
 import { getFreeCounters } from "../services/counterService";
+import { getStatsByStatus } from "../services/flightBookingService";
 import { readError } from "../api/api";
 
 export default function HomePage() {
   const [passengerCount, setPassengerCount] = useState(null);
   const [agentCount, setAgentCount] = useState(null);
   const [freeCounterCount, setFreeCounterCount] = useState(null);
+  const [statusStats, setStatusStats] = useState([]);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
@@ -19,6 +21,9 @@ export default function HomePage() {
       .catch((e) => setMsg(readError(e)));
     getFreeCounters()
       .then((r) => setFreeCounterCount(r.data.length))
+      .catch((e) => setMsg(readError(e)));
+    getStatsByStatus()
+      .then((r) => setStatusStats(r.data))
       .catch((e) => setMsg(readError(e)));
   }, []);
 
@@ -41,6 +46,22 @@ export default function HomePage() {
           <span className="stat-label">Free counters</span>
         </div>
       </div>
+      {statusStats.length > 0 && (
+        <div style={{ marginTop: 24 }}>
+          <h3>Flight bookings by status</h3>
+          <table style={{ width: "auto", marginTop: 8 }}>
+            <thead><tr><th>Status</th><th>Count</th></tr></thead>
+            <tbody>
+              {statusStats.map((s) => (
+                <tr key={s[0]}>
+                  <td><span className={"status-" + s[0]}>{s[0]}</span></td>
+                  <td>{s[1]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

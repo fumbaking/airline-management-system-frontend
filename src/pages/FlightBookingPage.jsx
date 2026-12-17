@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { getAllFlightBookings, getByStatus, changeStatus, deleteFlightBooking } from "../services/flightBookingService";
+import { getAllFlightBookings, getByStatus, changeStatus, deleteFlightBooking, getBetweenDates } from "../services/flightBookingService";
 import { readError } from "../api/api";
 
 export default function FlightBookingPage() {
   const [bookings, setBookings] = useState([]);
   const [status, setStatus] = useState("All");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [msg, setMsg] = useState({ text: "", ok: true });
   const [loading, setLoading] = useState(false);
 
@@ -19,6 +21,15 @@ export default function FlightBookingPage() {
   };
 
   useEffect(() => { load(); }, [status]);
+
+  const handleDateFilter = () => {
+    if (!from || !to) return;
+    setLoading(true);
+    getBetweenDates(from, to)
+      .then((r) => setBookings(r.data))
+      .catch((e) => setMsg({ text: readError(e), ok: false }))
+      .finally(() => setLoading(false));
+  };
 
   const handleStatus = (id, newStatus) => {
     changeStatus(id, newStatus)
@@ -46,6 +57,12 @@ export default function FlightBookingPage() {
           <option value="CANCELLED">CANCELLED</option>
         </select>
         <Link to="/flight-bookings/new" className="btn-primary" style={{ padding: "7px 14px", borderRadius: 4, textDecoration: "none" }}>+ New flight booking</Link>
+      </div>
+      <div className="filter-bar" style={{ marginBottom: 12 }}>
+        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+        <button className="btn-primary" onClick={handleDateFilter}>Show</button>
+        <button className="btn-secondary" onClick={() => { setFrom(""); setTo(""); load(); }}>Clear</button>
       </div>
       {loading ? <p>Loading…</p> : (
         <table>
